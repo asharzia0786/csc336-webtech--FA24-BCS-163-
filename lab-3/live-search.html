@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill 2: Live Product Search | Lab 3</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f5f0;
+      color: #1f2421;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #dde1d8;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #4f6646;
+      background: #eef2ea;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .subtitle { margin: 0 0 20px; color: #5a615c; font-size: 14px; }
+    .search-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 15px;
+      border: 1.5px solid #c9d0c3;
+      border-radius: 10px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #607756;
+      box-shadow: 0 0 0 3px rgba(96, 119, 86, 0.15);
+    }
+    .result-meta { margin: 12px 0 10px; font-size: 13px; color: #5a615c; }
+    .product-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid #e3e6de;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .product-list li {
+      padding: 10px 14px;
+      font-size: 15px;
+      border-bottom: 1px solid #ecefe8;
+    }
+    .product-list li:last-child { border-bottom: none; }
+    .product-list li:nth-child(even) { background: #fafbf8; }
+    .empty-state {
+      display: none;
+      margin: 0;
+      padding: 18px 14px;
+      text-align: center;
+      font-size: 14px;
+      color: #6a706b;
+      background: #fafbf8;
+      border: 1px dashed #cfd5c9;
+      border-radius: 10px;
+    }
+    .drill-nav {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #ecefe8;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .drill-nav a { color: #4f6646; text-decoration: none; font-weight: 600; }
+    .drill-nav a:hover { text-decoration: underline; }
+    .drill-nav .current { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Lab 3 · Drill 2</span>
+    <h1>Live Product Search</h1>
+    <p class="subtitle">Type below to filter the 10 products instantly without reloading.</p>
+
+    <form id="search-form">
+      <label class="search-label" for="search-input">Search products</label>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="e.g. Soap, Cleaner, Towels..."
+        autocomplete="off"
+      />
+    </form>
+
+    <p id="result-meta" class="result-meta" aria-live="polite">Showing 10 of 10 products</p>
+    <ul id="product-list" class="product-list"></ul>
+    <p id="empty-state" class="empty-state">No matching products found.</p>
+
+    <nav class="drill-nav" aria-label="Lab 3 Drills">
+      <a href="quantity-stepper.html">1. Stepper</a>
+      <span class="current">2. Live Search</span>
+      <a href="email-validator.html">3. Email Check</a>
+    </nav>
+  </main>
+
+  <script>
+    const PRODUCTS = [
+      "Paper Towels",
+      "Soft Facial Tissues",
+      "Surface Cleaner Spray",
+      "Lemon Dish Soap",
+      "Laundry Detergent",
+      "Streak-Free Glass Cleaner",
+      "Microfiber Cleaning Cloths",
+      "Aloe Hand Sanitizer",
+      "Heavy-Duty Trash Bags",
+      "Scrub Sponge Pack"
+    ];
+
+    const searchForm = document.getElementById("search-form");
+    const searchInput = document.getElementById("search-input");
+    const productList = document.getElementById("product-list");
+    const resultMeta = document.getElementById("result-meta");
+    const emptyState = document.getElementById("empty-state");
+
+    function renderProducts(query) {
+      const normalized = query.trim().toLowerCase();
+      const matches = PRODUCTS.filter(function (name) {
+        return name.toLowerCase().includes(normalized);
+      });
+
+      productList.textContent = "";
+
+      if (matches.length === 0) {
+        productList.style.display = "none";
+        emptyState.style.display = "block";
+      } else {
+        productList.style.display = "block";
+        emptyState.style.display = "none";
+
+        matches.forEach(function (name) {
+          const li = document.createElement("li");
+          li.textContent = name;
+          productList.appendChild(li);
+        });
+      }
+
+      resultMeta.textContent = `Showing ${matches.length} of ${PRODUCTS.length} products`;
+    }
+
+    searchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+    });
+
+    searchInput.addEventListener("input", function () {
+      renderProducts(searchInput.value);
+    });
+
+    renderProducts("");
+  </script>
+</body>
+</html>

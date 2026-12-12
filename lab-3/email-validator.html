@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill 3: Live Email Validator | Lab 3</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f5f0;
+      color: #1f2421;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #dde1d8;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #4f6646;
+      background: #eef2ea;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .subtitle { margin: 0 0 20px; color: #5a615c; font-size: 14px; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .email-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 15px;
+      border: 1.5px solid #c9d0c3;
+      border-radius: 10px;
+      outline: none;
+    }
+    .email-input:focus {
+      border-color: #607756;
+      box-shadow: 0 0 0 3px rgba(96, 119, 86, 0.15);
+    }
+    .email-input.is-valid {
+      border-color: #15803d;
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
+    }
+    .email-input.is-invalid {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .feedback.neutral { background: #f5f6f3; color: #5a615c; font-weight: 400; }
+    .feedback.valid { background: #dcfce7; color: #166534; }
+    .feedback.invalid { background: #fee2e2; color: #991b1b; }
+    .drill-nav {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #ecefe8;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .drill-nav a { color: #4f6646; text-decoration: none; font-weight: 600; }
+    .drill-nav a:hover { text-decoration: underline; }
+    .drill-nav .current { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Lab 3 · Drill 3</span>
+    <h1>Email Validator</h1>
+    <p class="subtitle">Real-time email validation using a regular expression.</p>
+
+    <form id="email-form" novalidate>
+      <label class="field-label" for="email-input">Email Address</label>
+      <input
+        type="email"
+        id="email-input"
+        class="email-input"
+        placeholder="name@example.com"
+        autocomplete="email"
+        aria-describedby="email-feedback"
+      />
+    </form>
+
+    <div id="email-feedback" class="feedback neutral" aria-live="polite">
+      Start typing an email address to validate.
+    </div>
+
+    <nav class="drill-nav" aria-label="Lab 3 Drills">
+      <a href="quantity-stepper.html">1. Stepper</a>
+      <a href="live-search.html">2. Live Search</a>
+      <span class="current">3. Email Check</span>
+    </nav>
+  </main>
+
+  <script>
+    const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+
+    const emailForm = document.getElementById("email-form");
+    const emailInput = document.getElementById("email-input");
+    const feedback = document.getElementById("email-feedback");
+
+    function validateEmail() {
+      const value = emailInput.value.trim();
+
+      emailInput.classList.remove("is-valid", "is-invalid");
+      feedback.classList.remove("neutral", "valid", "invalid");
+
+      if (value === "") {
+        emailInput.removeAttribute("aria-invalid");
+        feedback.classList.add("neutral");
+        feedback.textContent = "Start typing an email address to validate.";
+        return;
+      }
+
+      if (EMAIL_REGEX.test(value)) {
+        emailInput.classList.add("is-valid");
+        emailInput.setAttribute("aria-invalid", "false");
+        feedback.classList.add("valid");
+        feedback.textContent = "✓ Valid email address";
+      } else {
+        emailInput.classList.add("is-invalid");
+        emailInput.setAttribute("aria-invalid", "true");
+        feedback.classList.add("invalid");
+        feedback.textContent = "✕ Please enter a valid email address (e.g. name@example.com)";
+      }
+    }
+
+    emailForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      validateEmail();
+    });
+
+    emailInput.addEventListener("input", validateEmail);
+  </script>
+</body>
+</html>
