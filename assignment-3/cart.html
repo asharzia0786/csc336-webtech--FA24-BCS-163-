@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Cart & Checkout | Brandless Store</title>
+  <link rel="icon" href="assets/essentials-bundle.svg" type="image/svg+xml">
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link href="bootstrap-icons.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="cart">
+  <div class="top-bar">Free delivery on orders over Rs. 3,000</div>
+  <header>
+    <nav class="navbar container">
+      <a class="navbar-brand" href="index.html">BRANDLESS</a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="navbar-toggler" for="nav-toggle"><i class="bi bi-list"></i></label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="index.html#about">About</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <a class="cart" href="cart.html" id="header-cart-link">
+        <i class="bi bi-cart3"></i> Cart (<span id="cart-count">0</span>)
+      </a>
+    </nav>
+  </header>
+
+  <main class="container cart-page">
+    <a class="back" href="index.html#products">← Continue shopping</a>
+    <h1>Your Shopping Cart</h1>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div id="cart-items"></div>
+        <div id="cart-empty" class="status-box" hidden>
+          <p>Your cart is currently empty.</p>
+          <a href="index.html#products" class="btn btn-dark btn-sm">Browse products</a>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <section class="summary-card" aria-label="Order Summary">
+          <h2>Order Summary</h2>
+          <div class="summary-row">
+            <span>Items (<span id="summary-count">0</span>)</span>
+            <span id="summary-subtotal">Rs. 0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span id="summary-delivery">Rs. 0</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span id="summary-total">Rs. 0</span>
+          </div>
+        </section>
+
+        <section class="checkout-card" aria-label="Checkout Form">
+          <h2>Checkout</h2>
+          <form id="checkout-form" novalidate>
+            <div class="form-group">
+              <label for="customer-name">Full Name</label>
+              <input type="text" id="customer-name" name="name" class="form-control" placeholder="Muhammad Ashar Zia" />
+              <div id="error-name" class="error-text" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-email">Email Address</label>
+              <input type="email" id="customer-email" name="email" class="form-control" placeholder="name@example.com" />
+              <div id="error-email" class="error-text" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-phone">Phone Number</label>
+              <input type="tel" id="customer-phone" name="phone" class="form-control" placeholder="0300-1234567" />
+              <div id="error-phone" class="error-text" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-address">Delivery Address</label>
+              <textarea id="customer-address" name="address" class="form-control" rows="2" placeholder="House 12, Street 4, Islamabad"></textarea>
+              <div id="error-address" class="error-text" aria-live="polite"></div>
+            </div>
+
+            <div id="error-cart" class="error-text mb-2" aria-live="polite"></div>
+            <button type="submit" id="place-order-btn" class="btn btn-dark w-100">Place Order</button>
+          </form>
+
+          <div id="order-confirmation" class="order-confirmation" hidden></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container"><strong>BRANDLESS</strong><span>2026</span></div>
+  </footer>
+</body>
+</html>

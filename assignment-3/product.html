@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details | Brandless Store</title>
+  <link rel="icon" href="assets/essentials-bundle.svg" type="image/svg+xml">
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link href="bootstrap-icons.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="product">
+  <div class="top-bar">Free delivery on orders over Rs. 3,000</div>
+  <header>
+    <nav class="navbar container">
+      <a class="navbar-brand" href="index.html">BRANDLESS</a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="navbar-toggler" for="nav-toggle"><i class="bi bi-list"></i></label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="index.html#about">About</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <a class="cart" href="cart.html" id="header-cart-link">
+        <i class="bi bi-cart3"></i> Cart (<span id="cart-count">0</span>)
+      </a>
+    </nav>
+  </header>
+
+  <main class="container detail-page">
+    <a class="back" href="index.html">← Back to products</a>
+    <div id="product-detail" class="row g-5 align-items-center">
+      <div class="col-md-6">
+        <div class="detail-image">
+          <img id="detail-img" src="assets/kitchen-towel.svg" alt="Loading product">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <p id="detail-category" class="small-title">Loading...</p>
+        <h1 id="detail-name">Loading product...</h1>
+        <p id="detail-price" class="price"></p>
+        <p id="detail-description"></p>
+        <ul id="detail-specs"></ul>
+        <label for="quantity">Quantity</label>
+        <select class="form-select" id="quantity">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+        <button type="button" id="detail-add-btn" class="btn btn-dark add-button">Add to Cart</button>
+        <div id="detail-feedback" class="feedback-banner" hidden></div>
+        <p class="delivery"><i class="bi bi-truck"></i> Delivery in 2–3 working days</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container"><strong>BRANDLESS</strong><span>2026</span></div>
+  </footer>
+</body>
+</html>
