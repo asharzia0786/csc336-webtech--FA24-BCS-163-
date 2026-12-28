@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account | Brandless Store</title>
+  <link rel="icon" href="assets/essentials-bundle.svg" type="image/svg+xml">
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link href="bootstrap-icons.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="register">
+  <div class="top-bar">Free delivery on orders over Rs. 3,000</div>
+  <header>
+    <nav class="navbar container">
+      <a class="navbar-brand" href="index.html">BRANDLESS</a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="navbar-toggler" for="nav-toggle"><i class="bi bi-list"></i></label>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="index.html#about">About</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="header-actions">
+        <span id="auth-nav" class="auth-nav">
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </span>
+        <a class="cart" href="cart.html" id="header-cart-link">
+          <i class="bi bi-cart3"></i> Cart (<span id="cart-count">0</span>)
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container auth-page">
+    <section class="auth-card" aria-label="Registration Form">
+      <p class="small-title">Account</p>
+      <h1>Create account</h1>
+      <p class="auth-subtitle">Register once to check out quickly and keep track of your orders.</p>
+
+      <div id="register-error" class="auth-alert auth-alert-error" hidden></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="register-name">Full Name</label>
+          <input type="text" id="register-name" name="name" class="form-control" placeholder="Muhammad Ashar Zia" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">Email Address</label>
+          <input type="email" id="register-email" name="email" class="form-control" placeholder="name@example.com" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" name="password" class="form-control" placeholder="At least 6 characters" autocomplete="new-password">
+        </div>
+
+        <div class="form-group">
+          <label for="register-confirm">Confirm Password</label>
+          <input type="password" id="register-confirm" name="confirm" class="form-control" placeholder="Re-enter your password" autocomplete="new-password">
+        </div>
+
+        <button type="submit" id="register-submit-btn" class="btn btn-dark w-100 mt-2">Create Account</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account? <a href="login.html" id="to-login-link">Sign in</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><strong>BRANDLESS</strong><span>2026</span></div>
+  </footer>
+</body>
+</html>
