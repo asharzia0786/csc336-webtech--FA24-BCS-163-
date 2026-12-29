@@ -22,6 +22,7 @@
               <th>Price</th>
               <th>Quantity</th>
               <th class="text-end">Line Total</th>
+              <th class="text-end">Action</th>
             </tr>
           </thead>
           <tbody>
@@ -37,31 +38,55 @@
                   </div>
                 </td>
                 <td>Rs. <%= Number(item.product.price).toFixed(2) %></td>
-                <td><%= item.qty %></td>
+                <td>
+                  <form action="/cart/update/<%= item.product._id %>" method="POST" class="qty-update-form">
+                    <input
+                      type="number"
+                      name="quantity"
+                      value="<%= item.qty %>"
+                      min="0"
+                      max="<%= Math.min(maxQtyPerItem, item.product.stock) %>"
+                      class="form-control form-control-sm qty-input"
+                      aria-label="Quantity for <%= item.product.name %>"
+                    >
+                    <button type="submit" class="btn btn-outline-dark btn-sm">Update</button>
+                  </form>
+                </td>
                 <td class="text-end"><strong>Rs. <%= Number(item.lineTotal).toFixed(2) %></strong></td>
+                <td class="text-end">
+                  <form action="/cart/remove/<%= item.product._id %>" method="POST">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                  </form>
+                </td>
               </tr>
             <% }) %>
           </tbody>
         </table>
       </div>
 
-      <div class="cart-summary">
-        <div class="summary-row">
-          <span>Subtotal</span>
-          <span>Rs. <%= Number(subtotal).toFixed(2) %></span>
-        </div>
-        <div class="summary-row">
-          <span>Shipping</span>
-          <span><%= isFreeShipping ? 'Free' : 'Rs. ' + Number(shipping).toFixed(2) %></span>
-        </div>
-        <% if (!isFreeShipping) { %>
-          <p class="free-shipping-note">
-            <i class="bi bi-truck"></i> Add Rs. <%= Number(amountForFreeShipping).toFixed(2) %> more for free shipping
-          </p>
-        <% } %>
-        <div class="summary-row summary-total">
-          <span>Grand Total</span>
-          <span>Rs. <%= Number(grandTotal).toFixed(2) %></span>
+      <div class="cart-actions-bar">
+        <form action="/cart/clear" method="POST">
+          <button type="submit" class="btn btn-outline-dark btn-sm">Clear cart</button>
+        </form>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>Rs. <%= Number(subtotal).toFixed(2) %></span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span><%= isFreeShipping ? 'Free' : 'Rs. ' + Number(shipping).toFixed(2) %></span>
+          </div>
+          <% if (!isFreeShipping) { %>
+            <p class="free-shipping-note">
+              <i class="bi bi-truck"></i> Add Rs. <%= Number(amountForFreeShipping).toFixed(2) %> more for free shipping
+            </p>
+          <% } %>
+          <div class="summary-row summary-total">
+            <span>Grand Total</span>
+            <span>Rs. <%= Number(grandTotal).toFixed(2) %></span>
+          </div>
         </div>
       </div>
     <% } %>
