@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Brandless Store' %></title>
+  <link href="/bootstrap.min.css" rel="stylesheet">
+  <link href="/bootstrap-icons.css" rel="stylesheet">
+  <link href="/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="top-bar">Free delivery on orders over Rs. 6,300</div>
+  <header>
+    <nav class="navbar container">
+      <a class="navbar-brand" href="/">BRANDLESS</a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle">
+      <label class="navbar-toggler" for="nav-toggle"><i class="bi bi-list"></i></label>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#products">Products</a>
+        <a href="/#about">About</a>
+      </div>
+      <a class="cart" href="/cart"><i class="bi bi-cart3"></i> Cart (0)</a>
+    </nav>
+  </header>

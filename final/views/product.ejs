@@ -1,0 +1,26 @@
+<%- include('partials/header', { pageTitle: 'Kitchen Towel Roll | Brandless Store' }) %>
+  <main class="container detail-page">
+    <a class="back" href="/">← Back to products</a>
+    <div class="row g-5 align-items-center">
+      <div class="col-md-6">
+        <div class="detail-image">
+          <img src="/assets/kitchen-towel.svg" alt="Kitchen Towel Roll">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <p class="small-title">Kitchen products</p>
+        <h1>Kitchen Towel Roll</h1>
+        <p class="price">Rs. 550.00</p>
+        <p>This kitchen towel roll is soft, strong and absorbent. It is useful for wiping spills, drying dishes and everyday kitchen cleaning.</p>
+        <label for="quantity">Quantity</label>
+        <select class="form-select" id="quantity" name="quantity">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+        <button class="btn btn-dark add-button" type="button">Add to Cart</button>
+        <p class="delivery"><i class="bi bi-truck"></i> Delivery in 2–3 working days</p>
+      </div>
+    </div>
+  </main>
+<%- include('partials/footer') %>

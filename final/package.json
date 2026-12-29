@@ -1,0 +1,19 @@
+{
+  "name": "brandless-final",
+  "version": "1.0.0",
+  "description": "Brandless e-commerce store served with Express, EJS, and MongoDB",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js"
+  },
+  "keywords": [],
+  "author": "Muhammad Ashar Zia (FA24-BCS-163)",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.7"
+  }
+}
