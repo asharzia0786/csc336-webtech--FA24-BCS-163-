@@ -35,7 +35,15 @@
                 </a>
                 <h3><%= product.name %></h3>
                 <p>Rs. <%= Number(product.price).toFixed(2) %></p>
-                <a href="/products/<%= product._id %>" class="btn btn-outline-dark btn-sm">View product</a>
+                <div class="card-actions">
+                  <a href="/products/<%= product._id %>" class="btn btn-outline-dark btn-sm">View product</a>
+                  <form action="/cart/add/<%= product._id %>" method="POST" class="add-card-form">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-dark btn-sm" <%= product.stock > 0 ? '' : 'disabled' %>>
+                      <%= product.stock > 0 ? 'Add to Cart' : 'Out of stock' %>
+                    </button>
+                  </form>
+                </div>
               </article>
             </div>
           <% }) %>

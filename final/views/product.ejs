@@ -15,13 +15,16 @@
           <%= product.stock > 0 ? 'In stock' : 'Out of stock' %>
         </p>
         <p><%= product.description %></p>
-        <label for="quantity">Quantity</label>
-        <select class="form-select" id="quantity" name="quantity" <%= product.stock > 0 ? '' : 'disabled' %>>
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-        </select>
-        <button class="btn btn-dark add-button" type="button" <%= product.stock > 0 ? '' : 'disabled' %>>Add to Cart</button>
+        <form action="/cart/add/<%= product._id %>" method="POST">
+          <label for="quantity">Quantity</label>
+          <select class="form-select" id="quantity" name="quantity" <%= product.stock > 0 ? '' : 'disabled' %>>
+            <% const maxSelect = Math.min(6, Math.max(product.stock, 1)); %>
+            <% for (let i = 1; i <= maxSelect; i++) { %>
+              <option value="<%= i %>"><%= i %></option>
+            <% } %>
+          </select>
+          <button class="btn btn-dark add-button" type="submit" <%= product.stock > 0 ? '' : 'disabled' %>>Add to Cart</button>
+        </form>
         <p class="delivery"><i class="bi bi-truck"></i> Delivery in 2–3 working days</p>
       </div>
     </div>

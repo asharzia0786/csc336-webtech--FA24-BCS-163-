@@ -20,6 +20,23 @@
         <a href="/#products">Products</a>
         <a href="/#about">About</a>
       </div>
-      <a class="cart" href="/cart"><i class="bi bi-cart3"></i> Cart (0)</a>
+      <a class="cart" href="/cart">
+        <i class="bi bi-cart3"></i> Cart
+        <span class="cart-badge"><%= typeof cartCount !== 'undefined' ? cartCount : 0 %></span>
+      </a>
     </nav>
   </header>
+  <% if (typeof flash !== 'undefined' && flash.success && flash.success.length > 0) { %>
+    <div class="container flash-wrap">
+      <% flash.success.forEach((msg) => { %>
+        <div class="flash flash-success" role="status"><%= msg %></div>
+      <% }) %>
+    </div>
+  <% } %>
+  <% if (typeof flash !== 'undefined' && flash.error && flash.error.length > 0) { %>
+    <div class="container flash-wrap">
+      <% flash.error.forEach((msg) => { %>
+        <div class="flash flash-error" role="alert"><%= msg %></div>
+      <% }) %>
+    </div>
+  <% } %>
