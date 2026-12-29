@@ -19,74 +19,28 @@
           <p class="small-title">Shop</p>
           <h2>Featured products</h2>
         </div>
-        <p>8 products available</p>
+        <p><%= products.length %> <%= products.length === 1 ? 'product' : 'products' %> available</p>
       </div>
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-        <div class="col">
-          <article class="product-card">
-            <img src="/assets/kitchen-towel.svg" alt="Kitchen Towel Roll">
-            <h3>Kitchen Towel Roll</h3>
-            <p>Rs. 550.00</p>
-            <a href="/products/1" class="btn btn-outline-dark btn-sm">View product</a>
-          </article>
+      <% if (products.length === 0) { %>
+        <div class="empty-state">
+          <p>No products available</p>
         </div>
-        <div class="col">
-          <article class="product-card">
-            <img src="/assets/tissue-box.svg" alt="Hygiene Tissue Box">
-            <h3>Hygiene Tissue Box</h3>
-            <p>Rs. 500.00</p>
-            <a href="/products/2" class="btn btn-outline-dark btn-sm">View product</a>
-          </article>
+      <% } else { %>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          <% products.forEach((product) => { %>
+            <div class="col">
+              <article class="product-card">
+                <a href="/products/<%= product._id %>">
+                  <img src="<%= product.image %>" alt="<%= product.name %>">
+                </a>
+                <h3><%= product.name %></h3>
+                <p>Rs. <%= Number(product.price).toFixed(2) %></p>
+                <a href="/products/<%= product._id %>" class="btn btn-outline-dark btn-sm">View product</a>
+              </article>
+            </div>
+          <% }) %>
         </div>
-        <div class="col">
-          <article class="product-card">
-            <img src="/assets/toilet-paper.svg" alt="Toilet Paper Pack">
-            <h3>Toilet Paper Pack</h3>
-            <p>Rs. 850.00</p>
-            <a href="/products/3" class="btn btn-outline-dark btn-sm">View product</a>
-          </article>
-        </div>
-        <div class="col">
-          <article class="product-card">
-            <img src="/assets/dish-wash.svg" alt="Dish Wash">
-            <h3>Dish Wash</h3>
-            <p>Rs. 280.00</p>
-            <a href="/products/4" class="btn btn-outline-dark btn-sm">View product</a>
-          </article>
-        </div>
-        <div class="col">
-          <article class="product-card">
-            <img src="/assets/pop-up-tissue.svg" alt="Pop-Up Tissue">
-            <h3>Pop-Up Tissue</h3>
-            <p>Rs. 200.00</p>
-            <a href="/products/5" class="btn btn-outline-dark btn-sm">View product</a>
-          </article>
-        </div>
-        <div class="col">
-          <article class="product-card">
-            <img src="/assets/essentials-bundle.svg" alt="Essentials Bundle">
-            <h3>Essentials Bundle</h3>
-            <p>Rs. 2350.00</p>
-            <a href="/products/6" class="btn btn-outline-dark btn-sm">View product</a>
-          </article>
-        </div>
-        <div class="col">
-          <article class="product-card">
-            <img src="/assets/roll-bundle.svg" alt="Just the Roll Bundle">
-            <h3>Just the Roll Bundle</h3>
-            <p>Rs. 2400.00</p>
-            <a href="/products/7" class="btn btn-outline-dark btn-sm">View product</a>
-          </article>
-        </div>
-        <div class="col">
-          <article class="product-card">
-            <img src="/assets/floor-cleaner.svg" alt="Floor Cleaner">
-            <h3>Floor Cleaner</h3>
-            <p>Rs. 330.00</p>
-            <a href="/products/8" class="btn btn-outline-dark btn-sm">View product</a>
-          </article>
-        </div>
-      </div>
+      <% } %>
     </section>
     <section class="about" id="about">
       <div class="container">

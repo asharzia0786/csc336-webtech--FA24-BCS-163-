@@ -1,0 +1,8 @@
+<%- include('partials/header', { pageTitle: typeof pageTitle !== 'undefined' ? pageTitle : 'Page not found | Brandless Store' }) %>
+  <main class="container error-page">
+    <p class="small-title">Error 404</p>
+    <h1><%= typeof heading !== 'undefined' ? heading : 'Page not found' %></h1>
+    <p><%= typeof message !== 'undefined' ? message : 'The page you requested does not exist.' %></p>
+    <a class="btn btn-dark" href="/">Back to shop</a>
+  </main>
+<%- include('partials/footer') %>

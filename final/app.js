@@ -16,6 +16,21 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/', productRoutes);
 
+// Catch-all 404 handler for unknown URLs
+app.use((req, res) => {
+  res.status(404).render('404', {
+    pageTitle: 'Page not found | Brandless Store',
+    heading: 'Page not found',
+    message: 'The page you requested does not exist.'
+  });
+});
+
+// Error-handling middleware (four parameters) registered last
+app.use((err, req, res, next) => {
+  console.error('Server error:', err);
+  res.status(500).render('500');
+});
+
 async function startServer() {
   if (!MONGO_URI) {
     console.error('MongoDB connection failed: MONGO_URI is missing in .env');
